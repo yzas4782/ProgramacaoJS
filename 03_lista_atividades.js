@@ -102,11 +102,7 @@ Mostre na tela o nome e o preço de cada produto individualmente.
 Em seguida, calcule e mostre o valor total dos dois produtos.
 
 */
-    let produto1 = "arroz"
-    let preco1 = 26.00
-    let produto2 = "feijão"
-    let preco2 = 12.00
-    let soma = 38.00
+    let produto1
 
 
 
@@ -121,6 +117,13 @@ Calcule o novo salário e armazene o resultado em uma nova variável.
 Mostre na tela o salário atual e o novo salário.
 
 */
+
+    let salario = 2500
+    let aumento = 500
+    let inss = 250
+    let total = salario + aumento - inss
+
+    console.log()
 
 /*
 ### ----- Atividade 7:
@@ -170,6 +173,11 @@ Exemplo:
 
 */
 
+    let horas = 2
+    let minutos = 2 * 60
+    let segundos = horas * 3600
+
+
 
 /*
 ### ----- Atividade 11:
@@ -182,6 +190,16 @@ e que o valor original da segunda variável seja armazenado na primeira variáve
 Ao final, mostre o valor das duas variáveis na tela.
 
 */
+
+    let valor1 = "Groselha"
+    let valor2 = 99
+    let auxiliar = valor1
+    valor1 = valor2
+    valor 2 = auxiliar
+
+
+    console.log("A variável 1 é : "+valor1+" e a variável 2 é "valor2)
+
 
 /*
 ### ----- Atividade 12:
