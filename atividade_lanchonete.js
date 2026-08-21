@@ -14,8 +14,6 @@ let ingrediente5 = parseFloat(prompt("Digite o preço do bacon: ") )
 let porcentagem = parseFloat(prompt("Digite a porcentagem de lucro desejada: ") )
 
 
-console.log("=======================================")
-console.log("CARDAPIO CONRADITO DOGUEZITO")
-console.log("=======================================")
+let lucro = parseFloat ( prompt ("Digite a porcentagem de lucro desejada: % "))
 
-
+console.log
