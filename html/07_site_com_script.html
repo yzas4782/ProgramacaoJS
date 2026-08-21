@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML com SCRIPT</title>
+</head>
+<body>
+    
+    <h1>HTML com Script</h1>
+    <p>Aplicando Programação dentro do HTML </p>
+    <button onclick="mostrarMensagem()">Ver mensagem</button>
+
+    <hr>
+    <p>Clique no botão</p>
+    <button onclick="contarCliques()">Clique em mim</button>
+
+    <script>
+
+        let cliques = 0
+
+        function contarCliques(){
+            cliques = cliques + 1
+            if(cliques > 10){
+
+            
+            alert("Voce chegou no limite. Pare.")
+        }else{
+            alert("Voce clicou "+cliques+" vezes!")
+        }
+         }
+
+        function mostrarMensagem(){
+            console.log("Helllo Word")
+            console.log("Misturando HTML com Javascript")
+
+            let resposta = prompt("oiiii, tudo bem?")
+
+            if(resposta == "não"){
+            alert("ah, que pena..")
+            }else{
+                alert("Que bom, aproveite!")
+          
+            }
+            
+        }
+
+
+
+            
+            
+        
+
+
+
+
+    </script>
+
+
+</body>
+</html>
