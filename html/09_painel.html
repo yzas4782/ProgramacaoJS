@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel</title>
+</head>
+<body>
+    
+    <h1>Login</h1>
+    <div id="painelLogin">
+        <form>
+            <p>Digite seu usuario</p>
+            <input id="inputUsuario"/>
+            <p>Digite sua senha</p>
+            <input type="password"/>
+            <br/><br/>
+        
+        </form>
+
+    <button onclick="autenticar()">Entrar</button>
+    </div>
+    
+
+    <div id="painelAdministrativo" style="display: none;">
+        <h1>Painel administrativo</h1>
+        <p>Você esta logado como <strong>administrador</strong>.</p>
+        <button onclick="logout()">Sair da conta</button>
+    </div>
+
+    <script>
+         
+         verificalogin()
+
+        function verificalogin(){
+
+            let autenticado = localStorage.getItem("autenticado")
+
+        }
+
+        function autenticar(){
+
+            let usuario = document.getElementById("inputUsuario").value
+            let senha = document.getElementById("inputSenha").value
+
+            if(usuario.trim().length < 3 ){
+                alert ("Usuário incorreto. Verifique e tente novamente.")
+                return
+            }
+
+
+            if(usuario.length == 0 ){
+                alert ("senha incorreta. Verifique e tente novamente.")
+                return
+            }
+
+
+            if(usuario != "admnistrador"){
+            alert("Usuário incorreto!")
+            return
+            }
+
+            if(senha != 123123){
+            alert("Senha incorreta!")
+            return
+            }
+
+            localStorage.setItem("autenticado", 1)
+
+
+            document.getElementById("painelAdministrativo").style.display = "block"
+            document.getElementById("painelLogin").style.display = "none"
+        }
+
+        function logout(){
+
+            localStorage.removeItem("autenticado")
+
+            document.getElementById("painelAdministrativo").style.display = "none"
+            document.getElementById("painelLogin").style.display = "block"
+        }
+
+
+    </script>
+    
+
+</body>
+</html>
