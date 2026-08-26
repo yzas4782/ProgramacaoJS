@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>CRUD</h1>
+    <p>Create (inserir)</p>
+    <p>Read (buscar)</p>
+    <p>Update (alterar) </p>
+    <p>Delete (remover)</p>
+
+    <hr/>
+    <input id= "inputNome" placeholder="Digite um nome:" />
+    <button onclick="inserir()">Salvar</button>
+
+    <u1 id="listaUsuarios">
+
+
+
+        </u1>
+        <script>
+
+        // Dados mockados 
+        let nomes = ["Diego", "Júnior", "Felipe", "Lucas"] // Array
+
+
+        buscarTodos()
+
+            function inserir(){
+                let nome =  document.getElementById("inputNome").value
+
+                if(nome.length < 3){
+                alert("Digite um nome válido...")
+                return
+                }
+
+                
+                nomes= nomes.concat(nome)
+                buscarTodos()
+                document.getElementById("inputNome").value = ""
+            
+            }
+            
+
+
+       function buscarTodos(){
+
+        let html = ""
+        nomes.map(i => html += "<li> "+i+" </button>🖊<button>  <button>🗑</button>  </li>")
+        document.getElementById("listaUsuarios").innerHTML = html
+
+        }
+        </script>
+
+    
+
+</body>
+</html>
