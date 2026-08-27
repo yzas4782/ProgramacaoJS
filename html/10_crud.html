@@ -16,6 +16,7 @@
     <hr/>
     <input id= "inputNome" placeholder="Digite um nome:" />
     <button onclick="inserir()">Salvar</button>
+    <button style="display: none;" onclick="(Salvaralteracao)">Salvar alterações</button>
 
     <u1 id="listaUsuarios">
 
@@ -27,17 +28,59 @@
         // Dados mockados 
         let nomes = ["Diego", "Júnior", "Felipe", "Lucas"] // Array
 
+        let posicaoAlteracao = 0 
 
         buscarTodos()
 
-            function inserir(){
-                let nome =  document.getElementById("inputNome").value
+
+            function remover(nome){
+                let resposta = confirm("Tem certeza que deseja remover?")
+                let posicaoRemocao = nomes.index0f(nome)
+                nomes.splice(posicaoAlteracao, 1)
+                buscarTodos()
+            }
+
+
+
+
+
+            function Salvaralteracao(){
+
+
+                 let nome =  document.getElementById("inputNome").value
 
                 if(nome.length < 3){
                 alert("Digite um nome válido...")
                 return
                 }
 
+                
+                nomes[posicaoAlteracao] = nome
+                buscarTodos()
+                document.getElementById("inputNome").value = ""
+                
+            }
+            
+            
+            function atualizar(nome){
+                
+                posicaoAlteracao = nomes.index0f(nome)
+                
+                document.getElementById("inputNome").value = nome
+                
+                document.getElementById("botaoSalvar").style.display = "none"
+                document.getElementById("botaoAlterar").style.display = "inline-block"
+                
+            }
+            
+            function inserir(){
+                let nome =  document.getElementById("inputNome").value
+                
+                if(nome.length < 3){
+                    alert("Digite um nome válido...")
+                    return
+                }
+                
                 
                 nomes= nomes.concat(nome)
                 buscarTodos()
@@ -50,7 +93,7 @@
        function buscarTodos(){
 
         let html = ""
-        nomes.map(i => html += "<li> "+i+" </button>🖊<button>  <button>🗑</button>  </li>")
+        nomes.map(i => html += `<li> ${i} <button onclick= 'atualizar("${i}")'>🖊</button>  <button onclick='remover("${i}")'>🗑</button>  </li>`)
         document.getElementById("listaUsuarios").innerHTML = html
 
         }
